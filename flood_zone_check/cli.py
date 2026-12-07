@@ -1,3 +1,4 @@
+import sys
 from typing import BinaryIO, List, Optional, TextIO
 from .load import InputError, decode_text, read_text
 from .rows import parse_csv
@@ -27,3 +28,8 @@ def main(argv: List[str], stdout: TextIO, stderr: TextIO, stdin: Optional[Binary
     except InputError as error:
         stderr.write("error: {}\n".format(error))
         return 2
+
+
+def main_cli() -> int:
+    """Console-script entry point: run with the process argv and standard streams."""
+    return main(sys.argv[1:], sys.stdout, sys.stderr, sys.stdin.buffer)
